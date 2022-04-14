@@ -4,5 +4,5 @@ Product owner:
 Project Manager:
 * Yves Chevallier
 
-Developpers:
+Developers:
 * Alec Berney
