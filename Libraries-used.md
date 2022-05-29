@@ -1,5 +1,9 @@
 # Libraries used
 
 ## Laravel Websockets
-ref: https://beyondco.de/docs/laravel-websockets/getting-started/introduction
+ref: https://beyondco.de/docs/laravel-websockets/getting-started/introduction <br/>
 Used to send notifications to frontend.
+
+### Pusher for PHP
+It is also used with Pusher: <br/>
+https://github.com/pusher/pusher-http-php 
