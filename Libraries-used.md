@@ -6,4 +6,7 @@ Used to send notifications to frontend.
 
 ### Pusher for PHP
 It is also used with Pusher: <br/>
-https://github.com/pusher/pusher-http-php 
+https://github.com/pusher/pusher-http-php
+
+#### Pusher links
+developement app datas: https://dashboard.pusher.com/apps/1415709
