@@ -1,5 +1,3 @@
-# RBAC (Role-Based Access Control)
-
 ## Roles
 * admin
 * client
