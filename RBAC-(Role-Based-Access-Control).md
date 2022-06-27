@@ -40,13 +40,20 @@ name used for classical methods:
 | DELETE | /{id} | delete |
 
 
+### Legend
+x = indicate that the role can access the route \
+j / u / m = indicate that can the role access the route with certain conditions (often be part of the job related)
+
 ### Files
 
 | roles  | show | store | update | delete |
 |--------|------|-------|--------|--------|
 | admin  | x    | x     | x      | x      |
-| client | x    | x     | x      | x      |
-| worker | x    |       |        |        |
+| client | j    | j     | j      | j      |
+| worker | j    |       |        |        |
+
+j = To perform these actions, client / worker must be part of the job related to the file. 
+* For only client actions, he must be part as client.
 
 ### Jobs
 
@@ -54,60 +61,66 @@ name used for classical methods:
 | roles    | index | show | store | update | delete |
 |----------|-------|------|-------|--------|--------|
 | admin    | x     | x    | x     | x      | x      |
-| client   |       | x    | x     |        |        |
-| worker   |       |      |       |        |        |
+| client   |       | j    | x     | j      | j      |
+| worker   |       | j    |       |        |        |
+
+j = To perform these actions, client / worker must be part of the job.
+* For only client actions, he must be part as client.
 
 #### Other methods
-| roles    | assign a worker | get all user's job | get all client's job | get all worker's job |
-|----------|-----------------|--------------------|----------------------|----------------------|
-| admin    | x               | x                  | x                    | x                    |
-| client   |                 |                    |                      |                      |
-| worker   |                 |                    |                      |                      |
+| roles    | get unassigned jobs | get all user's jobs | get all client's jobs | get all worker's jobs |
+|----------|---------------------|---------------------|-----------------------|-----------------------|
+| admin    | x                   | x                   | x                     | x                     |
+| client   |                     | u                   | u                     |                       |
+| worker   | x                   | u                   |                       | u                     |
+
+u = To perform these actions, client / worker must be the same user as doing the request.
 
 | roles    | assign a worker | update status | update rating | update notifications |
 |----------|-----------------|---------------|---------------|----------------------|
 | admin    | x               | x             | x             | x                    |
-| client   |                 |               | x             | x                    |
-| worker   | x               | x             |               | x                    |
+| client   |                 |               | j             | j u                  |
+| worker   | j               | j             |               | j u                  |
+
+j = To perform these actions, client / worker must be part of the job.
+* For only client actions, he must be part as client.
+* For only workers actions, he must be part as worker.
+
+u = To perform these actions, client / worker must be the same user as doing the request.
 
 ### Messages
 
 | roles    | index | show | store |
 |----------|-------|------|-------|
 | admin    | x     | x    | x     |
-| client   |       | x    | x     |
-| worker   |       | x    | x     |
+| client   |       | m    | j     |
+| worker   |       | m    | j     |
+
+m = To perform these actions, client / worker must be part of the message (as sender or receiver). \
+j = To perform these actions, client / worker must be part of the job related to the message.
 
 ### Users
 
-| roles    | index | show | store | update | delete | logout |
-|----------|-------|------|-------|--------|--------|--------|
-| admin    | x     | x    | x     | x      | x      | x      |
-| client   |       | x    |       |        |        | x      |
-| worker   |       | x    |       |        |        | x      |
+| roles    | index | show | store | update | delete | update email notifications |
+|----------|-------|------|-------|--------|--------|----------------------------|
+| admin    | x     | x    | x     | x      | x      | x                          |
+| client   |       | u    |       |        |        | u                          |
+| worker   |       | u    |       |        |        | u                          |
+
+u = To perform these actions, client / worker must be the same user as doing the request.
 
 ### Admin routes
+Only admin can perform action on these routes.
 
-#### Devices
+Routes that follow this rule:
+* Devices
+* File Types
+* Job Categories
+
+They all follow this array of rules:
 
 | roles  | index | show | store | update | delete |
 |--------|-------|------|-------|--------|--------|
 | admin  | x     | x    | x     | x      | x      |
 | client |       |      |       |        |        |
 | worker |       |      |       |        |        |
-
-#### File Types
-
-| roles    | index | show | store | update | delete |
-|----------|-------|------|-------|--------|--------|
-| admin    | x     | x    | x     | x      | x      |
-| client   |       |      |       |        |        |
-| worker   |       |      |       |        |        |
-
-#### Job Categories
-
-| roles    | index | show | store | update | delete |
-|----------|-------|------|-------|--------|--------|
-| admin    | x     | x    | x     | x      | x      |
-| client   |       |      |       |        |        |
-| worker   |       |      |       |        |        |
