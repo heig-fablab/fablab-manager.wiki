@@ -93,11 +93,12 @@ u = To perform these actions, client / worker must be the same user as doing the
 | roles    | index | show | store |
 |----------|-------|------|-------|
 | admin    | x     | x    | x     |
-| client   |       | m    | j     |
-| worker   |       | m    | j     |
+| client   |       | m    | j s   |
+| worker   |       | m    | j s   |
 
 m = To perform these actions, client / worker must be part of the message (as sender or receiver). \
 j = To perform these actions, client / worker must be part of the job related to the message.
+s = To perform these actions, client / worker must be the sender of the message.
 
 ### Users
 
