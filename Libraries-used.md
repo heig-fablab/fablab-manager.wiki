@@ -20,3 +20,6 @@ The modified one is used since my PR hasn't been accepted.
 Resources used to integrate a local package: \
 https://laracasts.com/discuss/channels/laravel/editing-a-laravel-package
 https://stackoverflow.com/questions/31080696/safely-edit-a-third-party-composer-vendor-package-in-laravel-prevent-losing
+
+## Firebase JWT
+https://github.com/firebase/php-jwt
