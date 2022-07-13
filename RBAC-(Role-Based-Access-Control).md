@@ -18,7 +18,6 @@ Here are some precision:
 Anonymous users doesn't have access to any resource except the authentification protocol.
 
 ## Routes
-* devices
 * files
 * file types
 * job categories
@@ -110,13 +109,19 @@ s = To perform these actions, client / worker must be the sender of the message.
 
 u = To perform these actions, client / worker must be the same user as doing the request.
 
+### Job Categories
+
+| roles    | index | show | store | update | delete | image |
+|----------|-------|------|-------|--------|--------|-------|
+| admin    | x     | x    | x     | x      | x      | x     |
+| client   | x     | x    |       |        |        | x     |
+| worker   | x     | x    |       |        |        | x     |
+
 ### Admin routes
 Only admin can perform action on these routes.
 
 Routes that follow this rule:
-* Devices
 * File Types
-* Job Categories
 
 They all follow this array of rules:
 
