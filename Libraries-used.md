@@ -23,3 +23,4 @@ https://stackoverflow.com/questions/31080696/safely-edit-a-third-party-composer-
 
 ## Firebase JWT
 https://github.com/firebase/php-jwt
+Used to recode Keycloak Auth
