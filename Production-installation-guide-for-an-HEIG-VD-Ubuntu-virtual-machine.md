@@ -1,4 +1,3 @@
-# Production installation guide for an HEIG-VD Ubuntu virtual machine
 Here you can see the steps I followed to install production ubuntu web server.
 
 ## Versions
