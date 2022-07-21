@@ -42,6 +42,7 @@ sudo apache2ctl configtest
 
 ## Production architecture schema
 Here is a schema that represents production architecture:
+![prod-infra](https://user-images.githubusercontent.com/61196626/180137531-0719f999-da89-4522-9db2-6762366bbc2e.png)
 
 ## SSH Connection
 To start, connect yourself in ssh to the server. To do this, you need to be in HEIG-VD network. \
