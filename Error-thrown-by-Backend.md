@@ -1,3 +1,8 @@
-| code | situation | triggering event type |
-|------|-----------|-----------------------|
-| 404  |           |                       |
+
+| Status code | Meaning               | Triggering events                                                          |
+|-------------|-----------------------|----------------------------------------------------------------------------|
+| 200         | Ok                    | Action has been successfully executed                                      |
+| 400         | Bad Request           | When a business logic happened or path doesn't exist                       |
+| 403         | Forbidden             | User doesn't have the role to use this route on this resource              |
+| 404         | Not Found             | When a resource trying to be accessed is not found or doesn't exist        |
+| 500         | Internal Server Error | When an error that server can't handle happened during an action execution |
