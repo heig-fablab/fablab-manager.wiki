@@ -35,7 +35,7 @@
 | job          | status                 | enum                |              |                                                                                                         |
 | event        | type                   | enum                |              |                                                                                                         |
 | event        | to notify              | boolean             | 1 Bytes      |                                                                                                         |
-| event        | data                   | string              | 12 chars     |                                                                                                         |
+| event        | data                   | string              | 255 chars     |                                                                                                         |
 | file         | name                   | string              | 255 chars    | https://stackoverflow.com/questions/265769/maximum-filename-length-in-ntfs-windows-xp-and-windows-vista |
 | file         | hash                   | string              | 64 chars     | https://stackoverflow.com/questions/2240973/how-long-is-the-sha256-hash                                 |
 | file         | directory              | string              | 2 chars      |                                                                                                         |
