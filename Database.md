@@ -4,9 +4,9 @@
 
 ## MLD
 
-## Fields type and size
+![mld](https://user-images.githubusercontent.com/61196626/181197249-cf1f0377-c2bf-4e8d-96a9-f123f563a914.png)
 
-# BD Fields
+# BD Fields types and sizes
 
 | Table        | Field                  | Type                | Size         | Source                                                                                                  |
 |--------------|------------------------|---------------------|--------------|---------------------------------------------------------------------------------------------------------|
