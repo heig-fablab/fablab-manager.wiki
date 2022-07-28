@@ -11,7 +11,7 @@
 | Table        | Field                  | Type                | Size         | Source                                                                                                  |
 |--------------|------------------------|---------------------|--------------|---------------------------------------------------------------------------------------------------------|
 | all          | id                     | id (bigIncrements)  |              | aucune                                                                                                  |
-| all          | switch uuid            | string              | 254 chars    | https://stackoverflow.com/questions/386294/what-is-the-maximum-length-of-a-valid-email-address          |
+| all          | uername            | string              | 17 chars    |   |
 | user         | name                   | string              | 50 chars     | https://stackoverflow.com/questions/20958/list-of-standard-lengths-for-database-fields                  |
 | user         | surname                | string              | 50 chars     | https://stackoverflow.com/questions/20958/list-of-standard-lengths-for-database-fields                  |
 | user         | email                  | string              | 254 chars    | https://stackoverflow.com/questions/386294/what-is-the-maximum-length-of-a-valid-email-address          |
