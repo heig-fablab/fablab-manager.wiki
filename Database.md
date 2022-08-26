@@ -19,13 +19,13 @@
 | user         | require files email    | boolean             | 1 Bytes      |                                                                                                         |
 | user         | require messages email | boolean             | 1 Bytes      |                                                                                                         |
 | user         | last email sent        | timestamp           | 4 Bytes      |                                                                                                         |
-| device       | name                   | string              | 50 chars     |                                                                                                         |
-| device       | description            | text                | 65'535 chars |                                                                                                         |
 | file type    | name                   | string              | 10 chars     | https://stackoverflow.com/questions/417103/max-file-extension-length                                    |
 | file type    | mime type              | string              | 255 chars    | https://stackoverflow.com/questions/643690/maximum-mimetype-length-when-storing-type-in-db              |
 | role         | name                   | string              | 12 chars     |                                                                                                         |
 | job category | acronym                | string              | 3 chars      |                                                                                                         |
 | job category | name                   | string              | 50 chars     |                                                                                                         |
+| job category | description            | text                | 65'535 chars | 
+|  
 | job          | title                  | string              | 50 chars     |                                                                                                         |
 | job          | description            | text                | 65'535 chars |                                                                                                         |
 | job          | deadline               | date                | 3 Bytes      |                                                                                                         |
