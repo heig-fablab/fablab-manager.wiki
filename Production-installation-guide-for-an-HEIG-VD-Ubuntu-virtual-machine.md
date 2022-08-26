@@ -42,7 +42,7 @@ sudo apache2ctl configtest
 
 ## Production architecture schema
 Here is a schema that represents production architecture:
-![prod-infra](https://user-images.githubusercontent.com/61196626/180137531-0719f999-da89-4522-9db2-6762366bbc2e.png)
+![prod-infra](https://user-images.githubusercontent.com/61196626/180137684-0a152d97-2834-4be4-aea6-a01f1615d59a.png)
 
 ## SSH Connection
 To start, connect yourself in ssh to the server. To do this, you need to be in HEIG-VD network. \
@@ -316,6 +316,20 @@ Generate project keys:
 sudo php artisan key:generate
 ````
 
+Add job category images to storage for seeding:
+````
+sudo mkdir storage/app/public/images
+````
+````
+cd job-categories-images
+````
+````
+sudo cp cat1.jpg cat2.jpg cat3.jpg cat4.jpg cat5.jpg cat6.jpg cat7.jpg cat8.jpg cat9.jpg ../storage/app/public/images
+````
+````
+cd ..
+````
+
 Run all base migrations:
 ````
 sudo php artisan migrate --seed
@@ -446,9 +460,6 @@ sudo ufw allow 443
 sudo ufw allow 80
 ````
 
-
---------------------------
-TODO
 ## Extern processes
 We will use to the **Supervisor** tool to manage external processes to website such as Laravel Websockets and Laravel queue.
 I chose this tool because he can easily be integrated to a docker later.
@@ -491,6 +502,25 @@ Add these lines:
 [program:laravel-queue]
 process_name=%(program_name)s_%(process_num)02d
 command=sudo /usr/bin/php /srv/apache2/fablab-manager/artisan queue:work --daemon
+user=fablab-admin
+autostart=true
+autorestart=true
+numprocs=1
+startsecs=0
+redirect_stderr=true
+stdout_logfile=/srv/apache2/fablab-manager/storage/logs/worker.log
+````
+
+Create a second new file .conf file:
+````
+sudo nano /etc/supervisor/conf.d/laravel-queue-listener.conf
+````
+
+Add these lines:
+````
+[program:laravel-queue-listener]
+process_name=%(program_name)s_%(process_num)02d
+command=sudo /usr/bin/php /srv/apache2/fablab-manager/artisan queue:listen
 user=fablab-admin
 autostart=true
 autorestart=true
