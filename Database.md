@@ -24,8 +24,7 @@
 | role         | name                   | string              | 12 chars     |                                                                                                         |
 | job category | acronym                | string              | 3 chars      |                                                                                                         |
 | job category | name                   | string              | 50 chars     |                                                                                                         |
-| job category | description            | text                | 65'535 chars | 
-|  
+| job category | description            | text                | 65'535 chars |                                                                                                         |
 | job          | title                  | string              | 50 chars     |                                                                                                         |
 | job          | description            | text                | 65'535 chars |                                                                                                         |
 | job          | deadline               | date                | 3 Bytes      |                                                                                                         |
